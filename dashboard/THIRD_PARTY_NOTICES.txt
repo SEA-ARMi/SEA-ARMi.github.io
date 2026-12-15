@@ -1,0 +1,14 @@
+# Sources and third-party notices
+
+- D3 7.9.0: https://github.com/d3/d3 — ISC license. Full notice in licenses/d3-LICENSE.txt.
+- Leaflet 1.9.4: https://github.com/Leaflet/Leaflet — BSD-2-Clause license. Full notice in licenses/leaflet-LICENSE.txt.
+- Thailand boundary THA-ADM0-76911100, represented year 2017: geoBoundaries, source OpenStreetMap / Wambacher. Metadata specifies Open Data Commons Open Database License 1.0. Attribution: © OpenStreetMap contributors. https://www.openstreetmap.org/copyright ; https://opendatacommons.org/licenses/odbl/1-0/ ; https://www.geoboundaries.org/api/current/gbOpen/THA/ADM0/
+- Pinned boundary source: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/THA/ADM0/geoBoundaries-THA-ADM0.geojson
+- Basemap: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright . Online tiles subject to https://operations.osmfoundation.org/policies/tiles/ .
+- Research inputs supplied by project team: 1_5countries-fungi5k.metadata.csv; 2_WHO_FPPL_List.xlsx; 3_5countries_antifungal_accession_summary.xlsx; 4_FungAMR_database_070425.xlsx; moph_hospital_latlong.csv. Their redistribution permissions were not provided. This bundle does not grant an open-source license to research data or project code.
+
+Retain upstream copyright headers and notices when redistributing vendor files. Dataset provenance does not itself establish redistribution rights for all research inputs.
+
+- Malaysia hospital locations: Ministry of Health Malaysia, https://github.com/MoH-Malaysia/data-resources-public ; facilities_master.csv, snapshot 31 December 2025, retrieved 17 November 2026. 166 HOSPITAL records selected. Preserve source attribution; see repository terms and applicable Government of Malaysia open-data policies.
+
+- v1.4 basemap update: OpenFreeMap Positron vector tiles, https://openfreemap.org ; OpenMapTiles / OpenStreetMap contributors. English labels with Latin transliteration fallback. MapLibre GL JS 4.7.1 (BSD-3-Clause) and Leaflet adapter 0.0.22 (ISC); licenses in vendor/. Supersedes the OSM standard tile endpoint noted above.

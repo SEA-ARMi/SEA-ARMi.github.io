@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEA-ARMi · version_1.4</title>
+<link rel="icon" href="image/logo.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=english-basemap-20261126">
+<script defer src="vendor/d3.min.js"></script><script defer src="vendor/leaflet.js"></script><link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script defer src="vendor/maplibre-gl.js"></script><script defer src="vendor/leaflet-maplibre-gl.js"></script><script defer src="app.js?v=english-default-20261215"></script>
+</head>
+<body>
+<a class="skip-link" href="#explore"><span data-th="ข้ามไปสำรวจข้อมูล" data-en="Skip to explorer">Skip to explorer</span></a><header class="masthead"><a class="identity" href="https://sea-armi.github.io/" target="_blank" rel="noopener noreferrer"><img src="image/logo.png" alt="SEA-ARMi" width="68" height="68"><div>
+<strong>SEA–ARMi</strong><span>Research explorer</span>
+</div></a><nav aria-label="Navigation"><a href="#explore"><span data-th="สำรวจข้อมูล" data-en="Explore">Explore</span></a><a href="#detailsPanel"><span data-th="หลักฐานอ้างอิง" data-en="Evidence">Evidence</span></a><a href="#readingGuide"><span data-th="วิธีอ่านข้อมูล" data-en="Reading guide">Reading guide</span></a><a href="https://sea-armi.github.io/" target="_blank" rel="noopener noreferrer"><span data-th="เกี่ยวกับโครงการ ↗" data-en="About ↗">About ↗</span></a><button id="helpButton" type="button"><span data-th="เริ่มใช้งาน" data-en="Getting started">Getting started</span></button><button id="languageButton" type="button"><span data-th="English" data-en="ไทย">ไทย</span></button><button id="printButton" type="button"><span data-th="พิมพ์ / PDF" data-en="Print / PDF">Print / PDF</span></button></nav></header><section class="intro"><div>
+<p class="eyebrow">SOUTHEAST ASIA · ONE HEALTH RESEARCH</p>
+<h1><span data-th="สำรวจเชื้อราและการดื้อยา" data-en="Explore fungi and resistance evidence">Explore fungi and resistance evidence</span></h1>
+<p><span data-th="เครื่องมือสำรวจข้อมูลเชื้อราและหลักฐานพันธุกรรมที่เกี่ยวข้องกับการดื้อยาเพื่อการวิจัย ผลการเชื่อมฐานข้อมูลยังไม่ใช่ผลทดสอบความไวต่อยาของตัวอย่าง" data-en="Explore fungal records and genetic evidence related to resistance for research. Database links are not susceptibility test results for these samples.">Explore fungal records and genetic evidence related to resistance for research. Database links are not susceptibility test results for these samples.</span></p>
+</div>
+<span class="version-pill">v1.4 · <span data-th="รุ่นทดลอง" data-en="Prototype">Prototype</span></span></section><main id="explore"><section id="printContext" class="print-only"></section><div class="reading-note">
+<strong><span data-th="ข้อมูลเพื่อการศึกษา" data-en="For research">For research</span></strong><span><span data-th="หลักฐานอ้างอิงไม่ใช่ผลความไวต่อยาของผู้ป่วย และไม่ใช้แนะนำการเลือกยา" data-en="Reference evidence is not patient susceptibility testing and does not recommend treatment.">Reference evidence is not patient susceptibility testing and does not recommend treatment.</span></span>
+</div>
+<div id="status" role="status"><span data-th="กำลังโหลดข้อมูล…" data-en="Loading data…">Loading data…</span></div>
+<section class="filter-dock" aria-label="Filters"><div class="filter-heading">
+<strong><span data-th="ตัวกรองข้อมูล" data-en="Data filters">Data filters</span></strong><button id="filterToggle" type="button" aria-controls="filterFields" aria-expanded="true"><span data-th="ซ่อน / แสดงตัวกรอง" data-en="Hide / show filters">Hide / show filters</span></button>
+</div>
+<div id="filterFields" class="filters">
+<div>
+<label for="country"><span data-th="ประเทศ" data-en="Country">Country</span></label><select id="country"></select>
+</div>
+<div>
+<label for="sample"><span data-th="ตัวอย่าง" data-en="Sample">Sample</span></label><select id="sample"></select>
+</div>
+<div>
+<label for="risk"><span data-th="กลุ่มตาม WHO" data-en="WHO group">WHO group</span></label><select id="risk"></select>
+</div>
+<button id="reset" type="button"><span data-th="ล้างตัวกรอง" data-en="Reset filters">Reset filters</span></button>
+</div>
+<p id="filterSummary" class="filter-summary" aria-live="polite"></p></section><div class="scope">
+<span id="siteScope"></span><button id="openArea" type="button" aria-controls="areaSummary" aria-expanded="false" data-th="เปิดสรุปพื้นที่" data-en="Open area summary">Open area summary</button><button id="clearSite" type="button">Clear site filter</button>
+</div>
+<section id="metrics" class="metrics"></section><div class="workspace">
+<section class="panel map-panel" id="mapPanel"><p class="eyebrow">01 / <span data-th="สำรวจพื้นที่" data-en="EXPLORE LOCATIONS">EXPLORE LOCATIONS</span></p>
+<div class="section-title">
+<h2><span data-th="จุดเก็บตัวอย่างและสถานพยาบาลใกล้เคียง" data-en="Sampling sites and nearby health facilities">Sampling sites and nearby health facilities</span></h2>
+<button id="fit" type="button"><span data-th="ดูครบทุกจุด" data-en="Fit locations">Fit locations</span></button>
+</div>
+<p class="hint"><span data-th="เลือกจุดเก็บตัวอย่าง หรือค้นหาสถานพยาบาลแล้วกำหนดระยะที่สนใจ" data-en="Choose a sampling site, or find a facility and set a search radius.">Choose a sampling site, or find a facility and set a search radius.</span></p>
+<div class="map-mode">
+<span data-th="เริ่มสำรวจจาก" data-en="Explore from">Explore from</span><div class="mode-toggle" role="group" aria-label="Map mode">
+<button id="modeSite" type="button" aria-pressed="true"><span data-th="จุดเก็บตัวอย่าง" data-en="Sampling site">Sampling site</span></button><button id="modeFacility" type="button" aria-pressed="false"><span data-th="สถานพยาบาล" data-en="Health facility">Health facility</span></button>
+</div>
+</div>
+<div id="facilityControls" hidden>
+<div id="facilityPicker" class="facility-picker">
+<label for="facilitySearch"><span data-th="ค้นหาและเลือกสถานพยาบาล" data-en="Search and select a facility">Search and select a facility</span></label><div class="picker-input">
+<input id="facilitySearch" type="search" autocomplete="off" aria-controls="facilityDropdown" aria-expanded="false"><button id="facilityDropdownButton" type="button" aria-label="Open facility list" aria-controls="facilityDropdown" aria-expanded="false">▾</button>
+</div>
+<div id="facilityDropdown" class="search-results" hidden>
+<p id="facilitySearchStatus" class="hint" role="status"></p>
+<div id="facilityOptions"></div>
+<button id="moreFacilities" type="button"><span data-th="แสดงเพิ่ม" data-en="Show more">Show more</span></button><button id="closeFacilities" type="button"><span data-th="ปิดรายการ" data-en="Close list">Close list</span></button>
+</div>
+</div>
+<p class="hint"><span data-th="เรียงตามชื่อ · moph_ เป็นรหัสภายใน ยังไม่มี HOSPCODE ที่ยืนยันแล้วใน CSV นี้" data-en="Sorted by name. moph_ IDs are internal; this CSV has no verified HOSPCODE.">Sorted by name. moph_ IDs are internal; this CSV has no verified HOSPCODE.</span></p>
+<p id="facilitySelected" class="hint"></p>
+</div>
+<div class="map-controls">
+<label id="siteControl"><span data-th="เลือกจุดเพื่อกรองข้อมูลตัวอย่าง" data-en="Select a site to filter samples">Select a site to filter samples</span><select id="site"></select></label><label for="radius"><span data-th="รัศมี" data-en="Radius">Radius</span> <strong id="radiusText"></strong><input id="radius" type="range" min="1" max="100" value="20"></label>
+</div>
+<div id="legend" class="legend"></div>
+<div id="map"></div>
+<p id="mapMessage" class="hint"></p>
+<p class="hint"><span data-th="จุดเก็บตัวอย่างคือพิกัดตัวอย่างในชุดข้อมูล สถานพยาบาลเป็นตำแหน่งอ้างอิงเพื่อค้นพื้นที่ใกล้เคียง ไม่ได้ยืนยันว่าตัวอย่างมาจากสถานพยาบาลนั้น" data-en="Sampling sites are sample coordinates in this dataset. Facilities are geographic reference points; proximity does not mean samples came from that facility.">Sampling sites are sample coordinates in this dataset. Facilities are geographic reference points; proximity does not mean samples came from that facility.</span></p>
+<h3 id="nearbyTitle"></h3>
+<div id="nearby" class="nearby"></div>
+<p class="hint"><span data-th="ระยะตามผิวโลก ไม่ใช่ระยะเดินทาง · สถานพยาบาล: MOPH ไทย / MOH มาเลเซีย · ขอบเขต: OpenStreetMap / geoBoundaries (ODbL)" data-en="Great-circle distance, not travel distance · Facilities: MOPH Thailand / MOH Malaysia · Boundary: OpenStreetMap / geoBoundaries (ODbL)">Great-circle distance, not travel distance · Facilities: MOPH Thailand / MOH Malaysia · Boundary: OpenStreetMap / geoBoundaries (ODbL)</span></p></section><section class="left"><article class="panel" id="taxaPanel"><p class="eyebrow">02 / <span data-th="สำรวจเชื้อรา" data-en="EXPLORE TAXA">EXPLORE TAXA</span></p>
+<div class="section-title">
+<h2><span data-th="เชื้อราในฐานข้อมูล" data-en="Taxa in the database">Taxa in the database</span></h2>
+<button type="button" data-expand="taxaPanel" aria-expanded="false"><span data-th="ขยายตาราง" data-en="Expand table">Expand table</span></button><span id="taxonCount"></span>
+</div>
+<p class="hint"><span data-th="ค้นหาแล้วเลือกสะสมได้หลายเชื้อ · กรองกราฟ WHO และหลักฐานที่เชื่อมได้ แต่ไม่กรองจุดบนแผนที่" data-en="Search and select several taxa. Selections filter the WHO chart and linked evidence, not map locations.">Search and select several taxa. Selections filter the WHO chart and linked evidence, not map locations.</span></p>
+<div id="taxonPicker" class="taxon-picker">
+<label for="search"><span data-th="ค้นหาและเลือกเชื้อรา" data-en="Search and select taxa">Search and select taxa</span></label><input id="search" type="search" autocomplete="off" aria-controls="taxonDropdown" aria-expanded="false"><div id="taxonDropdown" class="search-results" hidden>
+<p id="taxonSearchStatus" class="hint" role="status"></p>
+<div id="taxonOptions"></div>
+<button id="moreTaxa" type="button"><span data-th="แสดงเพิ่ม" data-en="Show more">Show more</span></button><button id="closeTaxa" type="button"><span data-th="ปิดรายการ" data-en="Close list">Close list</span></button>
+</div>
+</div>
+<div id="selections" class="selections" aria-live="polite"></div>
+<div class="table-scroll"><table>
+<thead><tr>
+<th scope="col"><span data-th="ชื่อเชื้อรา / ระดับอนุกรมวิธาน" data-en="Taxon / rank">Taxon / rank</span></th>
+<th scope="col"><span data-th="กลุ่ม WHO" data-en="WHO group">WHO group</span></th>
+<th scope="col"><span data-th="ตัวอย่าง¹" data-en="Samples¹">Samples¹</span></th>
+<th scope="col"><span data-th="ช่วงจำนวน reads²" data-en="Clade reads range²">Clade reads range²</span></th>
+</tr></thead>
+<tbody id="taxa"></tbody>
+</table></div>
+<p class="hint table-footnotes"><span data-th="¹ จำนวนตัวอย่างที่มีแถวข้อมูล ไม่ได้หมายถึงตรวจพบเชื้อทุกตัวอย่าง" data-en="¹ Samples with source records; not confirmed detections.">¹ Samples with source records; not confirmed detections.</span><br><span data-th="² ค่าต่ำสุด–สูงสุดของ reads_in_clade ไม่รวมค่าข้ามแถวที่มีคีย์ซ้ำ" data-en="² Minimum–maximum reads_in_clade; repeated keys are not summed.">² Minimum–maximum reads_in_clade; repeated keys are not summed.</span></p>
+<div class="pager">
+<button id="prev" type="button"><span data-th="← ก่อนหน้า" data-en="← Previous">← Previous</span></button><span id="page"></span><button id="next" type="button"><span data-th="ถัดไป →" data-en="Next →">Next →</span></button>
+</div></article><div class="charts">
+<article class="panel"><h2><span data-th="เชื้อราจำแนกตามกลุ่ม WHO" data-en="Taxa by WHO group">Taxa by WHO group</span></h2>
+<p class="hint"><span data-th="นับชื่อเชื้อไม่ซ้ำในแต่ละกลุ่ม · เปิดดูรายชื่อด้านล่าง" data-en="Distinct taxon names by group. Open a group below to see its taxa.">Distinct taxon names by group. Open a group below to see its taxa.</span></p>
+<div id="riskChart"></div>
+<div id="riskMembers"></div></article><article class="panel"><h2><span data-th="จำนวนหลักฐานอ้างอิง แยกตามยา" data-en="Reference evidence counts by drug">Reference evidence counts by drug</span></h2>
+<label for="drug"><span data-th="ชื่อยาในหลักฐานอ้างอิง" data-en="Drug label in reference evidence">Drug label in reference evidence</span></label><select id="drug"></select><p class="hint"><span data-th="กรองเฉพาะกราฟยาและตารางหลักฐาน ไม่กรองตัวอย่าง รายชื่อเชื้อ หรือแผนที่" data-en="Filters only the drug chart and evidence tables, not samples, taxa or the map.">Filters only the drug chart and evidence tables, not samples, taxa or the map.</span></p>
+<p class="hint"><span data-th="แสดงสูงสุด 6 ป้ายยาที่มีหลักฐานมากที่สุด · ไม่ใช่อัตราดื้อยา" data-en="Up to 6 drug labels with the most reference records; not resistance rates.">Up to 6 drug labels with the most reference records; not resistance rates.</span></p>
+<div id="drugChart"></div></article>
+</div></section>
+</div>
+<section class="panel details" id="detailsPanel"><p class="eyebrow">03 / <span data-th="ตรวจสอบหลักฐาน" data-en="REVIEW EVIDENCE">REVIEW EVIDENCE</span></p>
+<div class="section-title">
+<h2 id="detailTitle"></h2>
+<button type="button" data-expand="detailsPanel" aria-expanded="false"><span data-th="ขยายตาราง" data-en="Expand table">Expand table</span></button><button id="clearTaxon" type="button"><span data-th="ยกเลิกเลือกเชื้อทั้งหมด" data-en="Clear selected taxa">Clear selected taxa</span></button>
+</div>
+<p class="hint"><span data-th="แสดงผลเทียบลำดับพันธุกรรม (alignment hits) กดจำนวนหลักฐานเพื่ออ่าน FungAMR ที่เชื่อมด้วย accession อาจมีทั้ง resistance และ sensitivity ไม่ใช่ผลทดสอบของตัวอย่างนี้" data-en="Sequence alignment hits. Open an evidence count to inspect FungAMR records linked by accession. Records may include resistance and sensitivity; they are not susceptibility results for these samples.">Sequence alignment hits. Open an evidence count to inspect FungAMR records linked by accession. Records may include resistance and sensitivity; they are not susceptibility results for these samples.</span></p>
+<p id="detailSummary" class="hint"></p>
+<div class="detail-scroll"><table>
+<thead><tr>
+<th scope="col"><span data-th="ตัวอย่าง / Species" data-en="Sample / Species">Sample / Species</span></th>
+<th scope="col"><span data-th="Accession / Gene" data-en="Accession / Gene">Accession / Gene</span></th>
+<th scope="col"><span data-th="Identity / E-value" data-en="Identity / E-value">Identity / E-value</span></th>
+<th scope="col"><span data-th="Protein" data-en="Protein">Protein</span></th>
+<th scope="col"><span data-th="หลักฐาน FungAMR" data-en="FungAMR evidence">FungAMR evidence</span></th>
+</tr></thead>
+<tbody id="hits"></tbody>
+</table></div>
+<div id="evidence"></div></section><section class="panel sources" id="readingGuide"><details><summary><span data-th="แหล่งข้อมูลและวิธีอ่าน" data-en="Sources and interpretation">Sources and interpretation</span></summary><p><span data-th="ข้อมูลตัวอย่าง: 1_5countries-fungi5k.metadata.csv · Alignment: 3_5countries_antifungal_accession_summary.xlsx · ยังไม่มี DOI ของ publication ต้นทางตัวอย่างที่ยืนยันแล้ว" data-en="Samples: 1_5countries-fungi5k.metadata.csv · Alignment: 3_5countries_antifungal_accession_summary.xlsx · A confirmed DOI for the sample source publication has not been supplied.">Samples: 1_5countries-fungi5k.metadata.csv · Alignment: 3_5countries_antifungal_accession_summary.xlsx · A confirmed DOI for the sample source publication has not been supplied.</span></p>
+<p><span data-th="WHO group: 2_WHO_FPPL_List.xlsx ใช้ mapping เดิม ยังไม่ปรับการจัดกลุ่ม" data-en="WHO group: 2_WHO_FPPL_List.xlsx. Original mapping is retained.">WHO group: 2_WHO_FPPL_List.xlsx. Original mapping is retained.</span></p>
+<p><span data-th="หลักฐาน: 4_FungAMR_database_070425.xlsx · สถานพยาบาล: moph_hospital_latlong.csv ที่เตรียมไว้" data-en="Evidence: 4_FungAMR_database_070425.xlsx · Facilities: prepared moph_hospital_latlong.csv.">Evidence: 4_FungAMR_database_070425.xlsx · Facilities: prepared moph_hospital_latlong.csv.</span></p>
+<p><span data-th="โหมดจุดเก็บตัวอย่าง: เลือกจุดแล้วกรองตัวอย่าง รัศมีใช้หาสถานพยาบาล โหมดสถานพยาบาล: รัศมีใช้หาจุดและตัวอย่างใกล้เคียง ชื่อเชื้อและตัวกรองยาไม่เปลี่ยนตำแหน่งบนแผนที่" data-en="Site mode: selecting a site filters samples; radius finds nearby facilities. Facility mode: radius finds nearby sites and samples. Taxon and drug filters do not change map locations.">Site mode: selecting a site filters samples; radius finds nearby facilities. Facility mode: radius finds nearby sites and samples. Taxon and drug filters do not change map locations.</span></p>
+<p><span data-th="หลายเชื้อรวมชุด hits และนับหลักฐานเดิมครั้งเดียว ชื่อยาและชื่อสถานพยาบาลคงตามต้นฉบับ ตัวอย่างไม่มีพิกัดยังดูได้ในตาราง" data-en="Multiple taxa combine hits and count each evidence record once. Drug labels and facility names are retained verbatim. Samples without coordinates remain in tables.">Multiple taxa combine hits and count each evidence record once. Drug labels and facility names are retained verbatim. Samples without coordinates remain in tables.</span></p>
+<p><span data-th="คำแปลภาษาอังกฤษเป็นฉบับร่าง ศัพท์วิชาการรอทีมตรวจ" data-en="English translations are a draft pending terminology review.">English translations are a draft pending terminology review.</span></p>
+<a href="https://www.who.int/publications/i/item/9789240060241" target="_blank" rel="noopener noreferrer">WHO FPPL 2022 ↗</a> · <a href="https://www.geoboundaries.org/api/current/gbOpen/THA/ADM0/" target="_blank" rel="noopener noreferrer">geoBoundaries / OpenStreetMap ↗</a></details></section><footer>SEA–ARMi · Research explorer · v1.4<p>Hospital locations: MOPH Thailand; <a href="https://github.com/MoH-Malaysia/data-resources-public" target="_blank" rel="noopener">Ministry of Health Malaysia</a> — public hospitals, source snapshot 31 Dec 2025. Malaysia sample coordinates are not available.</p></footer></main><dialog id="helpDialog" aria-labelledby="helpTitle"><div class="section-title">
+<h2 id="helpTitle"><span data-th="เริ่มใช้งาน SEA–ARMi" data-en="Getting started with SEA–ARMi">Getting started with SEA–ARMi</span></h2>
+<button id="closeHelp" type="button"><span data-th="ปิด" data-en="Close">Close</span></button>
+</div>
+<h3><span data-th="1. เลือกพื้นที่" data-en="1. Choose a location">1. Choose a location</span></h3>
+<p><span data-th="เลือกประเทศและตัวอย่าง หรือสลับเป็นสถานพยาบาล ค้นชื่อ เลือกรายการ แล้วปรับรัศมี" data-en="Choose a country and sample, or switch to facility mode, search, select a facility and set the radius.">Choose a country and sample, or switch to facility mode, search, select a facility and set the radius.</span></p>
+<h3><span data-th="2. เลือกเชื้อรา" data-en="2. Select taxa">2. Select taxa</span></h3>
+<p><span data-th="ค้นชื่อแล้วเลือกสะสมหลายรายการ ป้ายที่เลือกคงอยู่เมื่อค้นชื่อใหม่ กด × เพื่อนำออก" data-en="Search and select several taxa. Selections persist while searching for another name; use × to remove one.">Search and select several taxa. Selections persist while searching for another name; use × to remove one.</span></p>
+<h3><span data-th="3. อ่านกราฟและหลักฐาน" data-en="3. Review evidence">3. Review evidence</span></h3>
+<p><span data-th="เปิดชื่อกลุ่มใต้กราฟ WHO เพื่อดูรายชื่อเชื้อ ตัวกรองยากรองเฉพาะหลักฐาน กดจำนวนหลักฐานเพื่ออ่านรายละเอียดและ PMID" data-en="Open a WHO group below its chart to see taxon names. The drug filter only filters evidence. Open an evidence count for details and PMID links.">Open a WHO group below its chart to see taxon names. The drug filter only filters evidence. Open an evidence count for details and PMID links.</span></p>
+<h3><span data-th="4. ขอบเขตการใช้งาน" data-en="4. Interpretation limits">4. Interpretation limits</span></h3>
+<p><span data-th="ข้อมูลช่วยสำรวจระเบียนและเอกสารอ้างอิง ไม่ยืนยันการตรวจพบเชื้อ อัตราดื้อยา หรือผลความไวต่อยาของผู้ป่วย และไม่แนะนำการรักษา" data-en="Explore records and references, not confirmed detections, resistance rates or patient susceptibility. This tool does not recommend treatment.">Explore records and references, not confirmed detections, resistance rates or patient susceptibility. This tool does not recommend treatment.</span></p>
+<h3><span data-th="5. พิมพ์รายงาน" data-en="5. Print a report">5. Print a report</span></h3>
+<p><span data-th="กดพิมพ์ / PDF แล้วเลือก Save as PDF รายงานแสดงตัวกรอง ตารางเชื้อหน้าปัจจุบัน และ alignment ที่ตรงตัวกรองทั้งหมด ไม่รวมแผนที่ออนไลน์" data-en="Choose Print / PDF, then Save as PDF. The report includes filters, the current taxon page and all matching alignment rows. Online maps are excluded.">Choose Print / PDF, then Save as PDF. The report includes filters, the current taxon page and all matching alignment rows. Online maps are excluded.</span></p></dialog><aside id="areaSummary" class="area-summary" aria-labelledby="areaTitle" hidden><div class="area-panel-top">
+<span data-th="สรุปพื้นที่ที่เลือก" data-en="SELECTED AREA SUMMARY">SELECTED AREA SUMMARY</span><button id="closeArea" type="button" data-th="ปิด ×" data-en="Close ×">Close ×</button>
+</div>
+<div class="area-heading">
+<h2 id="areaTitle" tabindex="-1"></h2>
+<span id="areaRadius" class="area-radius"></span>
+</div>
+<div id="areaCounts" class="area-counts"></div>
+<p id="areaExplanation" class="area-explanation"></p>
+<h3 data-th="เชื้อราในข้อมูลของพื้นที่" data-en="Taxa recorded in this area">Taxa recorded in this area</h3>
+<p class="hint" data-th="จำนวนตัวอย่างที่มีระเบียน ไม่ใช่จำนวนที่ยืนยันว่าตรวจพบเชื้อ รวมทุกเชื้อในพื้นที่โดยไม่ใช้ตัวกรองชื่อเชื้อ WHO หรือยา" data-en="Counts are samples with records, not confirmed detections. Includes all taxa in the area, independent of taxon, WHO and drug filters.">Counts are samples with records, not confirmed detections. Includes all taxa in the area, independent of taxon, WHO and drug filters.</p>
+<div id="areaTaxa"></div>
+<p id="areaEvidence"></p>
+<div class="area-actions"><a id="areaDetails" href="#taxaPanel" data-th="ดูรายละเอียดในแดชบอร์ด →" data-en="View dashboard details →">View dashboard details →</a></div></aside>
+</body>
+</html>
